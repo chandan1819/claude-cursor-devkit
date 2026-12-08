@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes follow [Keep a Changelog](https://keepachangelog.com) and
+[Semantic Versioning](https://semver.org).
+
+## [1.0.0] — 2026-12-08
+
+### Added
+- 15 rules (common, Python, TypeScript, shell) including a personal profile.
+- 14 subagents, 15 slash commands and 11 skills for Claude Code and Cursor.
+- Hook engine (`scripts/lib/hook-core.js`) with Claude Code and Cursor adapters: shell guard,
+  secret protection, config protection, prompt secret scan, format-on-edit, debug-statement
+  review, session context and snapshots. Profiles: minimal / standard / strict.
+- Claude Code plugin + marketplace manifests.
+- Installer with dry-run, project scope, manifest-based uninstall, backups and JSON merging.
+- Validator, 35 tests, CI on Node 18/20/22 (Ubuntu + macOS), shellcheck and gitleaks.

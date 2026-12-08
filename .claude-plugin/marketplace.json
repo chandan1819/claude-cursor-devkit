@@ -1,0 +1,21 @@
+{
+  "name": "claude-cursor-devkit",
+  "owner": {
+    "name": "Chandan Sinha",
+    "url": "https://github.com/chandan1819"
+  },
+  "metadata": {
+    "description": "Chandan's Claude Code plugin marketplace",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "devkit",
+      "source": "./",
+      "description": "Agents, commands, skills and safety/quality hooks for Python, TypeScript and automation pipelines.",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": ["agents", "skills", "hooks", "tdd", "code-review", "security"]
+    }
+  ]
+}

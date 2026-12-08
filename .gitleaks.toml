@@ -1,0 +1,10 @@
+# Test files intentionally contain fake credentials to exercise the secret detector.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake secrets used by hook tests and detector patterns"
+paths = [
+  '''^tests/''',
+  '''^scripts/lib/hook-core\.js$''',
+]

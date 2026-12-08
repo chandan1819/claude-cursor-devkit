@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [{ "command": "node \"__DEVKIT_ROOT__/scripts/hooks/cursor.js\" sessionStart" }],
+    "beforeSubmitPrompt": [{ "command": "node \"__DEVKIT_ROOT__/scripts/hooks/cursor.js\" beforeSubmitPrompt" }],
+    "beforeShellExecution": [{ "command": "node \"__DEVKIT_ROOT__/scripts/hooks/cursor.js\" beforeShellExecution" }],
+    "beforeMCPExecution": [{ "command": "node \"__DEVKIT_ROOT__/scripts/hooks/cursor.js\" beforeMCPExecution" }],
+    "beforeReadFile": [{ "command": "node \"__DEVKIT_ROOT__/scripts/hooks/cursor.js\" beforeReadFile" }],
+    "beforeTabFileRead": [{ "command": "node \"__DEVKIT_ROOT__/scripts/hooks/cursor.js\" beforeTabFileRead" }],
+    "afterFileEdit": [{ "command": "node \"__DEVKIT_ROOT__/scripts/hooks/cursor.js\" afterFileEdit" }],
+    "preCompact": [{ "command": "node \"__DEVKIT_ROOT__/scripts/hooks/cursor.js\" preCompact" }],
+    "stop": [{ "command": "node \"__DEVKIT_ROOT__/scripts/hooks/cursor.js\" stop", "timeout": 60 }]
+  }
+}

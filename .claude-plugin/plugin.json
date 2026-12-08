@@ -1,0 +1,13 @@
+{
+  "name": "devkit",
+  "version": "1.0.0",
+  "description": "Personal Claude Code toolkit: 14 agents, 15 commands, 11 skills and safety/quality hooks for Python, TypeScript and automation pipelines. Shares its rules and hooks with Cursor.",
+  "author": {
+    "name": "Chandan Sinha",
+    "url": "https://github.com/chandan1819"
+  },
+  "homepage": "https://github.com/chandan1819/claude-cursor-devkit",
+  "repository": "https://github.com/chandan1819/claude-cursor-devkit",
+  "license": "MIT",
+  "keywords": ["claude-code", "cursor", "agents", "skills", "hooks", "rules", "tdd", "code-review", "security"]
+}
