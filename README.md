@@ -7,11 +7,6 @@ and installed into both tools.
 Built for my day-to-day stack: Python automation and media pipelines, TypeScript/Node
 tooling, shell scripts and scheduled jobs on macOS (IST).
 
-> Adapted from [affaan-m/ECC](https://github.com/affaan-m/ECC) (MIT). ECC targets a dozen AI
-> harnesses with 300+ skills; this kit keeps the ideas that matter for one developer, drops
-> every other assistant, and rewrites the hooks as a small, dependency-free, tested engine.
-> See [NOTICE.md](NOTICE.md).
-
 ## Watch the explainer (3½ min)
 
 https://github.com/user-attachments/assets/f6d7178c-5d74-4b9c-a421-514c4c365348
