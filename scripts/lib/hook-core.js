@@ -98,7 +98,7 @@ const SHELL_RULES = [
   {
     id: 'sudo',
     action: 'ask',
-    test: cmd => /(^|[;&|]\s*)sudo\b/.test(cmd),
+    test: cmd => /(^|[;&|\n]\s*)sudo\b/.test(cmd),
     reason: 'sudo runs with full system privileges. Confirm before continuing.',
   },
   {
@@ -114,10 +114,52 @@ function normalizeCommand(cmd) {
   return String(cmd || '').replace(/\\\n/g, ' ').replace(/[ \t]+/g, ' ').trim();
 }
 
+const HEREDOC_OPENER = /<<(-?)\s*(['"]?)([A-Za-z_][\w-]*)\2/g;
+/** A heredoc on this line is run as shell code: given to a shell, eval, source or ssh. */
+const SHELL_FED = /(^|[;&|(]\s*)(sudo\s+)?(eval|source|(ba|z|da|k)?sh)\b|\|\s*(sudo\s+)?(eval|(ba|z|da|k)?sh)\b|\bssh\b/;
+
+/**
+ * Drop heredoc bodies that are plain data (text written to a file or read by a
+ * program such as python), so words inside them are not mistaken for commands.
+ * Bodies fed to a shell are kept and checked like any other command.
+ */
+function stripHeredocData(cmd) {
+  const lines = String(cmd || '').split('\n');
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    out.push(line);
+    const openers = [...line.matchAll(HEREDOC_OPENER)];
+    if (!openers.length) continue;
+    const keepBody = SHELL_FED.test(line.slice(0, openers[0].index)) || SHELL_FED.test(line);
+    for (const [, dash, , word] of openers) {
+      while (++i < lines.length) {
+        const body = lines[i];
+        if ((dash ? body.replace(/^\t+/, '') : body) === word) break;
+        if (keepBody) out.push(body);
+      }
+    }
+  }
+  return out.join('\n');
+}
+
+/** True when a printing command (cat, head, …) in `cmd` is given a credential file. */
+function printsSensitiveFile(cmd) {
+  for (const segment of cmd.split(/[;&|\n]+/)) {
+    const tokens = segment.trim().split(/\s+/).map(t => t.replace(/^['"]|['"]$/g, ''));
+    const at = tokens.findIndex(t => /^(cat|less|more|head|tail|bat|base64|xxd|strings|nl)$/.test(t));
+    if (at === -1) continue;
+    const target = tokens.slice(at + 1).find(isSensitivePath);
+    if (target) return target;
+  }
+  return null;
+}
+
 function checkShellCommand(rawCmd, env = process.env) {
   if (!hookEnabled('guard-shell', ['minimal', 'standard', 'strict'], env)) return ALLOW;
-  const cmd = normalizeCommand(rawCmd);
-  if (!cmd) return ALLOW;
+  const full = normalizeCommand(rawCmd);
+  if (!full) return ALLOW;
+  const cmd = normalizeCommand(stripHeredocData(rawCmd));
 
   const strict = activeProfile(env) === 'strict';
   const minimal = activeProfile(env) === 'minimal';
@@ -130,14 +172,15 @@ function checkShellCommand(rawCmd, env = process.env) {
     return decision(strict ? 'deny' : 'ask', `[devkit:${rule.id}] ${rule.reason}`);
   }
 
-  if (hookEnabled('protect-secrets', ['minimal', 'standard', 'strict'], env) && /\b(cat|less|more|head|tail|bat|base64|xxd|strings|nl)\b/.test(cmd)) {
-    const target = cmd.split(/\s+/).map(t => t.replace(/^['"]|['"]$/g, '')).find(isSensitivePath);
+  if (hookEnabled('protect-secrets', ['minimal', 'standard', 'strict'], env)) {
+    const target = printsSensitiveFile(cmd);
     if (target) {
       return decision('deny', `[devkit:protect-secrets] Printing ${path.basename(target)} would expose credentials in the transcript. Ask the user for the specific non-secret value instead.`);
     }
   }
 
-  const secret = findSecret(cmd);
+  // secrets are looked for in the whole command, heredoc bodies included
+  const secret = findSecret(full);
   if (secret) {
     return decision('deny', `[devkit:secret-in-command] The command contains what looks like a ${secret}. Load it from an environment variable or .env file instead.`);
   }

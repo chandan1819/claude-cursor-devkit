@@ -52,6 +52,41 @@ test('blocks printing credential files and inline secrets', () => {
   assert.equal(action('curl -H "Authorization: Bearer ghp_abcdefghijklmnopqrstuvwxyz0123456789" https://api.github.com'), 'deny');
 });
 
+test('heredoc bodies written to files are data, not commands', () => {
+  const doc = "cat > notes.md <<'EOF'\nFirst 2 s: a terminal runs git push --force origin main\nEOF\necho ok";
+  assert.equal(action(doc), 'allow');
+  const py = "python3 - <<'EOF'\ntext = '.env may hold credentials'\nprint(text.strip().upper())  # cat, head and tail are just words here\nEOF";
+  assert.equal(action(py), 'allow');
+  // indented heredoc (<<-) and double-quoted delimiter
+  assert.equal(action('cat > a.txt <<-"END"\n\tsudo rm -rf / is an example\n\tEND'), 'allow');
+});
+
+test('heredoc fed to a shell is still checked', () => {
+  assert.equal(action("bash <<'EOF'\ngit push --force origin main\nEOF"), 'deny');
+  assert.equal(action('ssh host sh <<EOF\nsudo reboot\nEOF'), 'ask');
+  assert.equal(action("cat <<'EOF' | bash\ngit push --force origin main\nEOF"), 'deny');
+});
+
+test('commands around a heredoc are still checked', () => {
+  assert.equal(action("cat > x.txt <<'EOF'\nhello\nEOF\ngit push --force origin main"), 'deny');
+  assert.equal(action("git push --force origin main <<'EOF'\nx\nEOF"), 'deny');
+  assert.equal(action("cat .env <<'EOF'\nx\nEOF"), 'deny');
+});
+
+test('sudo on a later line of a multi-line command still asks', () => {
+  assert.equal(action('cd /tmp\nsudo launchctl list'), 'ask');
+});
+
+test('a secret inside a heredoc is still blocked', () => {
+  assert.equal(action("cat > cfg.py <<'EOF'\nTOKEN = 'ghp_abcdefghijklmnopqrstuvwxyz0123456789'\nEOF"), 'deny');
+});
+
+test('credential-file check reads only the printing command', () => {
+  assert.equal(action('cat README.md && cp .env.example .env'), 'allow');
+  assert.equal(action('ls && cat .env'), 'deny');
+  assert.equal(action('cat .env | grep KEY'), 'deny');
+});
+
 test('git push gets an advisory note', () => {
   const d = core.checkShellCommand('git push origin feat/x', env());
   assert.equal(d.action, 'allow');
