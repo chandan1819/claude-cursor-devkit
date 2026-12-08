@@ -3,6 +3,14 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com) and
 [Semantic Versioning](https://semver.org).
 
+## [1.2.0] — 2026-12-08
+
+### Added
+- `java-reviewer` agent: null safety, try-with-resources, exceptions, concurrency, Spring Boot,
+  SQL/XXE/deserialization and Maven/Gradle checks. `/review-code` runs it for Java changes.
+- Java rules (`rules/java/`): coding style, security and JUnit 5 testing, loaded only for
+  `.java`, `pom.xml` and Gradle files.
+
 ## [1.1.2] — 2026-12-08
 
 ### Removed
