@@ -3,6 +3,12 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com) and
 [Semantic Versioning](https://semver.org).
 
+## [1.1.2] — 2026-12-08
+
+### Removed
+- Skills `video-editing` and `remotion-video-creation`: video work is not part of a coding
+  devkit. Re-run the installer (or update the plugin) to drop them from Cursor/Claude Code.
+
 ## [1.1.1] — 2026-12-08
 
 ### Fixed

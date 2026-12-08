@@ -29,7 +29,7 @@ The 1080p original is attached to the [v1.1.1 release](https://github.com/chanda
 | [Rules](rules/) | 15 (common, Python, TypeScript, shell) | `~/.claude/rules/devkit/` (path-scoped) | `.cursor/rules/devkit-*.mdc` (globs / alwaysApply) |
 | [Agents](agents/) | 19 | plugin or `~/.claude/agents/` | `~/.cursor/agents/` (read-only where applicable) |
 | [Commands](commands/) | 18 | `/plan`, `/tdd`, `/review-code`, … | same names in `~/.cursor/commands/` |
-| [Skills](skills/) | 21 | plugin or `~/.claude/skills/` | `~/.cursor/skills/` |
+| [Skills](skills/) | 19 | plugin or `~/.claude/skills/` | `~/.cursor/skills/` |
 | [Hooks](docs/HOOKS.md) | 1 engine, 2 adapters | `hooks/hooks.json` | `~/.cursor/hooks.json` |
 
 **Agents:** planner, architect, code-reviewer, security-reviewer, tdd-guide,
@@ -44,8 +44,7 @@ code-simplifier, code-architect, database-reviewer, performance-optimizer, docs-
 **Skills:** tdd-workflow, python-patterns, typescript-patterns, api-design, security-review,
 git-workflow, verification-loop, automation-pipelines, search-first, strategic-compact,
 continuous-learning, content-hash-cache-pattern, mcp-server-patterns, fastapi-patterns,
-docker-patterns, deployment-patterns, postgres-patterns, e2e-testing, remotion-video-creation,
-video-editing, context-budget.
+docker-patterns, deployment-patterns, postgres-patterns, e2e-testing, context-budget.
 
 **Hooks** (both tools): block `--no-verify`, force-push to protected branches, `rm -rf /`/`~`,
 `curl | sh`, `chmod 777`, disk wipes; confirm `git reset --hard`, `sudo`, publishing; block
