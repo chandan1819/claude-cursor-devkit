@@ -3,6 +3,17 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com) and
 [Semantic Versioning](https://semver.org).
 
+## [1.1.1] — 2026-12-08
+
+### Fixed
+- `guard-shell` no longer blocks commands whose heredoc only carries text, such as a file
+  written with `cat > notes.md <<'EOF'` or a script given to `python3 -`. Heredocs fed to a
+  shell (`bash <<EOF`, `| sh`, `ssh`, `eval`) are still checked, and secrets inside any
+  heredoc are still blocked.
+- `protect-secrets` now looks only at the arguments of the printing command itself, so
+  `cat README.md && cp .env.example .env` is no longer blocked.
+- `sudo` on a later line of a multi-line command now asks for confirmation like on the first line.
+
 ## [1.1.0] — 2026-12-08
 
 ### Added
