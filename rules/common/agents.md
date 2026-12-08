@@ -12,7 +12,7 @@ rules and file paths in the prompt — subagents start cold.
 | Architecture / design trade-off | `architect` |
 | Blueprint for a feature in this codebase | `code-architect` |
 | New feature or bug fix with logic | `tdd-guide` |
-| Any code just written or changed | `code-reviewer` (+ `python-reviewer` / `typescript-reviewer` / `shell-reviewer`) |
+| Any code just written or changed | `code-reviewer` (+ `python-reviewer` / `typescript-reviewer` / `java-reviewer` / `shell-reviewer`) |
 | Auth, input handling, secrets, file uploads, payments | `security-reviewer` |
 | Build, type or dependency errors | `build-error-resolver` |
 | try/except, fallbacks, retries added | `silent-failure-hunter` |

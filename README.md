@@ -21,14 +21,14 @@ The 1080p original is attached to the [v1.1.1 release](https://github.com/chanda
 
 | Component | Count | Claude Code | Cursor |
 |---|---|---|---|
-| [Rules](rules/) | 15 (common, Python, TypeScript, shell) | `~/.claude/rules/devkit/` (path-scoped) | `.cursor/rules/devkit-*.mdc` (globs / alwaysApply) |
-| [Agents](agents/) | 19 | plugin or `~/.claude/agents/` | `~/.cursor/agents/` (read-only where applicable) |
+| [Rules](rules/) | 18 (common, Python, TypeScript, Java, shell) | `~/.claude/rules/devkit/` (path-scoped) | `.cursor/rules/devkit-*.mdc` (globs / alwaysApply) |
+| [Agents](agents/) | 20 | plugin or `~/.claude/agents/` | `~/.cursor/agents/` (read-only where applicable) |
 | [Commands](commands/) | 18 | `/plan`, `/tdd`, `/review-code`, … | same names in `~/.cursor/commands/` |
 | [Skills](skills/) | 19 | plugin or `~/.claude/skills/` | `~/.cursor/skills/` |
 | [Hooks](docs/HOOKS.md) | 1 engine, 2 adapters | `hooks/hooks.json` | `~/.cursor/hooks.json` |
 
 **Agents:** planner, architect, code-reviewer, security-reviewer, tdd-guide,
-build-error-resolver, python-reviewer, typescript-reviewer, shell-reviewer,
+build-error-resolver, python-reviewer, typescript-reviewer, java-reviewer, shell-reviewer,
 silent-failure-hunter, pipeline-reviewer, e2e-runner, refactor-cleaner, doc-updater,
 code-simplifier, code-architect, database-reviewer, performance-optimizer, docs-lookup.
 

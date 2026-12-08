@@ -7,7 +7,7 @@ Review **$ARGUMENTS** (default: staged + unstaged changes; if a branch is given,
 1. List the changed files and languages.
 2. Run in parallel:
    - **code-reviewer** on the whole diff;
-   - **python-reviewer** / **typescript-reviewer** / **shell-reviewer** for the languages present;
+   - **python-reviewer** / **typescript-reviewer** / **java-reviewer** / **shell-reviewer** for the languages present;
    - **security-reviewer** if the diff touches auth, input handling, secrets, file paths,
      subprocesses, payments or external APIs;
    - **silent-failure-hunter** if the diff adds try/except, catch, fallback or retry code;
