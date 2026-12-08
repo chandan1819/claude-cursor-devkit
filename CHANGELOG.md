@@ -3,6 +3,12 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com) and
 [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Docs
+- README: the explainer is now a 7½-minute team walkthrough that plays inline; the 1080p
+  original is attached to the v1.2.0 release.
+
 ## [1.2.0] — 2026-12-08
 
 ### Added

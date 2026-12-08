@@ -7,15 +7,16 @@ and installed into both tools.
 Built for my day-to-day stack: Python automation and media pipelines, TypeScript/Node
 tooling, shell scripts and scheduled jobs on macOS (IST).
 
-## Watch the explainer (3½ min)
+## Watch the explainer (7½ min)
 
-https://github.com/user-attachments/assets/f6d7178c-5d74-4b9c-a421-514c4c365348
+https://github.com/user-attachments/assets/b2fb2723-9fe3-4537-9f34-49042e9e7337
 
-One request — *"add a retry to the Bhakti uploader"* — followed from the prompt to a safe,
-tested, reviewed commit: the session-start note, your rules, `/feature-dev`, the
-code-architect and tdd-guide agents, the automation-pipelines skill, the hooks that block
-secrets, `--no-verify` and force pushes, and how one repo installs into both tools.
-The 1080p original is attached to the [v1.1.1 release](https://github.com/chandan1819/claude-cursor-devkit/releases/download/v1.1.1/devkit-explainer.mp4).
+A team walkthrough. One request, *"add a retry to the file uploader"*, goes from the prompt
+to a safe, tested, reviewed commit: rules, `/feature-dev`, agents, skills and the hooks that
+block secrets, `--no-verify` and force pushes. Then a Java change reviewed with
+`/review-code`, all 20 agents, a normal day of commands, how the kit is tested, installing
+and updating in Claude Code and Cursor, and customising it for your team.
+The 1080p original is attached to the [v1.2.0 release](https://github.com/chandan1819/claude-cursor-devkit/releases/download/v1.2.0/devkit-explainer.mp4).
 
 ## What's inside
 
