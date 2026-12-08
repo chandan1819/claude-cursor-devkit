@@ -17,22 +17,25 @@ tooling, shell scripts and scheduled jobs on macOS (IST).
 | Component | Count | Claude Code | Cursor |
 |---|---|---|---|
 | [Rules](rules/) | 15 (common, Python, TypeScript, shell) | `~/.claude/rules/devkit/` (path-scoped) | `.cursor/rules/devkit-*.mdc` (globs / alwaysApply) |
-| [Agents](agents/) | 14 | plugin or `~/.claude/agents/` | `~/.cursor/agents/` (read-only where applicable) |
-| [Commands](commands/) | 15 | `/plan`, `/tdd`, `/review-code`, … | same names in `~/.cursor/commands/` |
-| [Skills](skills/) | 11 | plugin or `~/.claude/skills/` | `~/.cursor/skills/` |
+| [Agents](agents/) | 19 | plugin or `~/.claude/agents/` | `~/.cursor/agents/` (read-only where applicable) |
+| [Commands](commands/) | 18 | `/plan`, `/tdd`, `/review-code`, … | same names in `~/.cursor/commands/` |
+| [Skills](skills/) | 21 | plugin or `~/.claude/skills/` | `~/.cursor/skills/` |
 | [Hooks](docs/HOOKS.md) | 1 engine, 2 adapters | `hooks/hooks.json` | `~/.cursor/hooks.json` |
 
 **Agents:** planner, architect, code-reviewer, security-reviewer, tdd-guide,
 build-error-resolver, python-reviewer, typescript-reviewer, shell-reviewer,
-silent-failure-hunter, pipeline-reviewer, e2e-runner, refactor-cleaner, doc-updater.
+silent-failure-hunter, pipeline-reviewer, e2e-runner, refactor-cleaner, doc-updater,
+code-simplifier, code-architect, database-reviewer, performance-optimizer, docs-lookup.
 
 **Commands:** `/plan` `/tdd` `/review-code` `/verify` `/build-fix` `/security-scan`
 `/refactor-clean` `/test-coverage` `/update-docs` `/save-session` `/resume-session` `/learn`
-`/commit` `/open-pr` `/init-project`.
+`/commit` `/open-pr` `/init-project` `/feature-dev` `/checkpoint` `/skill-create`.
 
 **Skills:** tdd-workflow, python-patterns, typescript-patterns, api-design, security-review,
 git-workflow, verification-loop, automation-pipelines, search-first, strategic-compact,
-continuous-learning.
+continuous-learning, content-hash-cache-pattern, mcp-server-patterns, fastapi-patterns,
+docker-patterns, deployment-patterns, postgres-patterns, e2e-testing, remotion-video-creation,
+video-editing, context-budget.
 
 **Hooks** (both tools): block `--no-verify`, force-push to protected branches, `rm -rf /`/`~`,
 `curl | sh`, `chmod 777`, disk wipes; confirm `git reset --hard`, `sudo`, publishing; block
@@ -136,7 +139,7 @@ To make it yours: edit [`rules/common/profile.md`](rules/common/profile.md), the
 
 ```text
 /resume-session            → pick up where you left off
-/plan add retry to upload  → phased plan, wait for OK
+/plan add retry to upload  → phased plan, wait for OK (or /feature-dev for the guided flow)
 /tdd …                     → red → green → refactor
 /verify                    → build, lint, types, tests, secrets — evidence table
 /review-code               → code + language + security reviewers in parallel

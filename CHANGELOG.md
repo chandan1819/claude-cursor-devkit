@@ -3,6 +3,16 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com) and
 [Semantic Versioning](https://semver.org).
 
+## [1.1.0] — 2026-12-08
+
+### Added
+- Agents: code-simplifier, code-architect, database-reviewer, performance-optimizer, docs-lookup.
+- Commands: `/feature-dev`, `/checkpoint` (non-destructive snapshots in `~/.devkit/checkpoints`),
+  `/skill-create`.
+- Skills: content-hash-cache-pattern, mcp-server-patterns, fastapi-patterns, docker-patterns,
+  deployment-patterns, postgres-patterns, e2e-testing, remotion-video-creation, video-editing,
+  context-budget.
+
 ## [1.0.0] — 2026-12-08
 
 ### Added
