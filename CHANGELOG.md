@@ -15,7 +15,7 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com) and
 - `sudo` on a later line of a multi-line command now asks for confirmation like on the first line.
 
 ### Docs
-- README: a 3½-minute explainer video (attached to the v1.1.1 release) with a poster image.
+- README: a 3½-minute explainer video that plays inline; the 1080p original is attached to the v1.1.1 release.
 
 ## [1.1.0] — 2026-12-08
 
