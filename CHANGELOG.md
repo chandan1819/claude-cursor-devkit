@@ -14,6 +14,9 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com) and
   `cat README.md && cp .env.example .env` is no longer blocked.
 - `sudo` on a later line of a multi-line command now asks for confirmation like on the first line.
 
+### Docs
+- README: a 3½-minute explainer video (attached to the v1.1.1 release) with a poster image.
+
 ## [1.1.0] — 2026-12-08
 
 ### Added

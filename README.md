@@ -12,6 +12,16 @@ tooling, shell scripts and scheduled jobs on macOS (IST).
 > every other assistant, and rewrites the hooks as a small, dependency-free, tested engine.
 > See [NOTICE.md](NOTICE.md).
 
+## Watch the explainer (3½ min)
+
+[![One request's journey through the devkit: rules, commands, agents, skills and hooks](docs/media/devkit-explainer-poster.jpg)](https://github.com/chandan1819/claude-cursor-devkit/releases/download/v1.1.1/devkit-explainer.mp4)
+
+One request — *"add a retry to the Bhakti uploader"* — followed from the prompt to a safe,
+tested, reviewed commit: the session-start note, your rules, `/feature-dev`, the
+code-architect and tdd-guide agents, the automation-pipelines skill, the hooks that block
+secrets, `--no-verify` and force pushes, and how one repo installs into both tools.
+The video is attached to the [v1.1.1 release](https://github.com/chandan1819/claude-cursor-devkit/releases/tag/v1.1.1).
+
 ## What's inside
 
 | Component | Count | Claude Code | Cursor |
